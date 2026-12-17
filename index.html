@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CipherGrid | مواقع إلكترونية مخصصة وتجربة رقمية احترافية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0c0a06;
+      --surface: #17130a;
+      --surface-2: #221c0e;
+      --border: rgba(250, 204, 21, 0.15);
+      --text: #f8fafc;
+      --muted: #a8a29e;
+      --accent: #eab308;
+      --accent-2: #f59e0b;
+      --success: #facc15;
+      --radius: 18px;
+      --max: 1160px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(234, 179, 8, 0.16), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(245, 158, 11, 0.13), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(var(--max), 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(12, 10, 6, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 74px;
+      padding: 10px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.3px;
+      flex-wrap: wrap;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #140f03;
+      font-weight: 900;
+      box-shadow: 0 8px 24px rgba(234, 179, 8, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand span { color: var(--accent); }
+
+    .supervisor-tag {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(250, 204, 21, 0.18);
+      line-height: 1.4;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #140f03;
+      box-shadow: 0 12px 28px rgba(234, 179, 8, 0.24);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.03);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(234, 179, 8, 0.45);
+      background: rgba(234, 179, 8, 0.08);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 82px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 38px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(234, 179, 8, 0.12);
+      border: 1px solid rgba(234, 179, 8, 0.32);
+      color: var(--success);
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+      line-height: 1.2;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--accent), #fde047);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.06rem;
+      margin-bottom: 28px;
+      max-width: 600px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .trust-strip span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* Preview Card */
+    .showcase-card {
+      background: linear-gradient(180deg, rgba(34, 28, 14, 0.92), rgba(23, 19, 10, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .showcase-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pill-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: rgba(234, 179, 8, 0.15);
+      color: #fde047;
+    }
+
+    .spec-list {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .spec-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(250, 204, 21, 0.1);
+      font-size: 0.94rem;
+    }
+
+    .spec-row strong { color: var(--text); font-weight: 700; }
+    .spec-row span { color: var(--accent); font-weight: 700; }
+
+    /* Sections */
+    section { padding: 72px 0; }
+
+    .section-head {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 46px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .section-head p { color: var(--muted); }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(234, 179, 8, 0.42);
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(234, 179, 8, 0.14);
+      color: var(--success);
+      font-weight: 800;
+      font-size: 1.05rem;
+      margin-bottom: 16px;
+    }
+
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; font-weight: 700; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Pricing & Policy */
+    .offer-box {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      background: linear-gradient(135deg, rgba(23, 19, 10, 0.96), rgba(34, 28, 14, 0.96));
+      border: 1px solid rgba(234, 179, 8, 0.28);
+      border-radius: 24px;
+      padding: 36px;
+    }
+
+    .price-big {
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      font-weight: 800;
+      color: var(--accent);
+      margin: 10px 0 6px;
+    }
+
+    .split-note {
+      display: inline-block;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--success);
+      margin-bottom: 12px;
+    }
+
+    .checklist {
+      list-style: none;
+      display: grid;
+      gap: 11px;
+      margin-top: 18px;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .checklist li::before {
+      content: "✓";
+      color: var(--success);
+      font-weight: 800;
+    }
+
+    /* Order Form */
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .note-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(234, 179, 8, 0.11);
+      border: 1px solid rgba(234, 179, 8, 0.28);
+      color: #fef08a;
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .footer-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-right: 6px;
+    }
+
+    .footer-contact {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-contact a {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .footer-contact a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid, .grid-3, .offer-box {
+        grid-template-columns: 1fr;
+      }
+      .nav-links { display: none; }
+      .hero { padding-top: 52px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <div class="brand-mark">CG</div>
+        <div class="brand-title">
+          <div>Cipher<span>Grid</span></div>
+          <span class="supervisor-tag">تحت إشراف المهندس محمد السوادي</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#services">الخدمات</a>
+        <a href="#steps">آلية العمل</a>
+        <a href="#pricing">الباقة والدفع</a>
+        <a href="#order">اطلب موقعك</a>
+      </nav>
+
+      <a href="#order" class="btn btn-primary">ابدأ مشروعك</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">مواقع مخصصة بالكود • استجابة كاملة على كل الشاشات</div>
+          <h1>نبني لك موقعاً إلكترونياً <em>يمنح مشروعك الثقة</em> ويجذب عملاءك</h1>
+          <p>
+            في <strong>CipherGrid</strong> نصمم ونبرمج مواقع ويب مخصصة بأسلوب واضح وبسيط يناسب أصحاب المشاريع
+            والأعمال، مع تواصل مباشر ومرن وبدون تعقيدات تقنية، ونظام دفع مريح: نصف المبلغ قبل البدء ونصفه بعد التسليم.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#order" class="btn btn-primary">احجز موقعك الآن</a>
+            <a href="#pricing" class="btn btn-ghost">تفاصيل السعر والدفع</a>
+          </div>
+
+          <div class="trust-strip">
+            <span><i class="dot"></i> نصف قبل ونصف بعد التسليم</span>
+            <span><i class="dot"></i> متجاوب مع الجوال والكمبيوتر</span>
+            <span><i class="dot"></i> تواصل مباشر ومرن</span>
+          </div>
+        </div>
+
+        <div class="showcase-card">
+          <div class="showcase-top">
+            <div>
+              <div style="font-weight: 800; font-size: 1.08rem;">باقة الموقع المخصص</div>
+              <div style="color: var(--muted); font-size: 0.86rem;">مصمم خصيصاً لهوية مشروعك</div>
+            </div>
+            <div class="pill-tag">نصف قبل • نصف بعد</div>
+          </div>
+
+          <div class="spec-list">
+            <div class="spec-row">
+              <strong>الكود والواجهة</strong>
+              <span>HTML / CSS مخصص</span>
+            </div>
+            <div class="spec-row">
+              <strong>التوافق مع الأجهزة</strong>
+              <span>جوال + كمبيوتر</span>
+            </div>
+            <div class="spec-row">
+              <strong>نطاق التكلفة</strong>
+              <span>1,000 – 2,000 ر.س</span>
+            </div>
+            <div class="spec-row">
+              <strong>آلية الدفع</strong>
+              <span>50% قبل / 50% بعد التسليم</span>
+            </div>
+            <div class="spec-row">
+              <strong>تجديد الدومين</strong>
+              <span>على العميل</span>
+            </div>
+          </div>
+
+          <a href="#order" class="btn btn-primary" style="width: 100%;">اطلب عرضك الآن</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2>لماذا يختار أصحاب المشاريع CipherGrid؟</h2>
+          <p>نركز على وضوح الواجهة، سرعة التصفح، وسهولة وصول العميل لخدماتك دون أي تعقيد.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="icon-box">01</div>
+            <h3>تصميم وبرمجة مخصصة</h3>
+            <p>نبني واجهة موقعك من الصفر بهيكلة منظمة وألوان متناسقة تعكس هوية علامتك التجارية بدقة.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box">02</div>
+            <h3>تجربة سلسة على كل جهاز</h3>
+            <p>نضبط المقاسات والخطوط والأزرار لتعمل بسلاسة على شاشات الجوال والأجهزة اللوحية وأجهزة الكمبيوتر.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box">03</div>
+            <h3>مناسب لغير التقنيين</h3>
+            <p>نشرح لك كل خطوة بلغة واضحة ومباشرة دون مصطلحات معقدة، مع متابعة مرنة حتى اعتماد الشكل النهائي.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="steps">
+      <div class="container">
+        <div class="section-head">
+          <h2>كيف ننفّذ مشروعك خطوة بخطوة؟</h2>
+          <p>مسار واضح ومباشر يبدأ بفهم فكرتك وينتهي بتسليم موقع جاهز ومرتب.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="icon-box">1</div>
+            <h3>فهم المشروع والبدء (50%)</h3>
+            <p>نتفق على تفاصيل مشروعك ونبدأ التنفيذ بعد سداد النصف الأول من المبلغ المتفق عليه.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box">2</div>
+            <h3>البناء والمراجعة المرنة</h3>
+            <p>نجهز النسخة الأولية للموقع ونراجع معك التفاصيل والتعديلات المطلوبة بكل مرونة حتى ترضى عن النتيجة.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box">3</div>
+            <h3>التسليم واستكمال النصف الثاني (50%)</h3>
+            <p>بعد اكتمال الموقع وتسليمه لك، يتم سداد النصف الثاني المتبقي، ويتولى العميل تجديد الدومين الخاص به.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div class="offer-box">
+          <div>
+            <div class="badge">تسعير واضح ومرن</div>
+            <h2>الباقة والتفاصيل</h2>
+            <div class="price-big">1,000 – 2,000 ريال سعودي</div>
+            <div class="split-note">نصف السعر قبل البدء • ونصف السعر بعد التسليم</div>
+            <p style="color: var(--muted);">
+              تختلف التكلفة حسب حجم الصفحات وتفاصيل المحتوى والمزايا المطلوبة ضمن النطاق المرن المحدد.
+            </p>
+
+            <ul class="checklist">
+              <li>موقع ويب مخصص بـ HTML و CSS متجاوب مع الجوال والكمبيوتر.</li>
+              <li>الدفع مقسّم: نصف المبلغ قبل البدء ونصف المبلغ بعد التسليم.</li>
+              <li>تواصل مباشر ومرن وتجربة مريحة للعملاء غير التقنيين.</li>
+              <li>تجديد اسم النطاق (الدومين) يكون على العميل.</li>
+            </ul>
+          </div>
+
+          <div id="order">
+            <h3 style="font-size: 1.25rem; margin-bottom: 14px;">ابدأ طلب موقعك</h3>
+            <form id="orderForm">
+              <div class="field">
+                <label for="clientName">الاسم أو اسم المشروع</label>
+                <input id="clientName" type="text" placeholder="مثال: متجر أفق للقهوة" required />
+              </div>
+
+              <div class="field">
+                <label for="contactInfo">وسيلة التواصل (واتساب أو بريد إلكتروني)</label>
+                <input id="contactInfo" type="text" placeholder="اكتب رقم الواتساب أو البريد" required />
+              </div>
+
+              <div class="field">
+                <label for="budget">الميزانية التقديرية</label>
+                <select id="budget">
+                  <option value="1,000 - 1,400 ر.س">1,000 – 1,400 ر.س</option>
+                  <option value="1,400 - 2,000 ر.س" selected>1,400 – 2,000 ر.س</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="details">نبذة مختصرة عن موقعك المطلوب</label>
+                <textarea id="details" rows="3" placeholder="اكتب فكرة مشروعك وأهم الأقسام التي تحتاجها..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%;">تجهيز ملخص الطلب</button>
+              <div id="formConfirm" class="note-box"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>CipherGrid</strong>
+        <span class="footer-sub">— تحت إشراف المهندس محمد السوادي</span>
+        <span>• تصميم وتطوير مواقع ويب مخصصة</span>
+      </div>
+      <div class="footer-contact">
+        <span>رقم التواصل: <a href="tel:776764918" dir="ltr">776764918</a></span>
+        <span>•</span>
+        <span>البريد الإلكتروني: <a href="mailto:mohamedalswadi01@gmail.com" dir="ltr">mohamedalswadi01@gmail.com</a></span>
+        <span>•</span>
+        <span>نصف قبل ونصف بعد التسليم • تجديد الدومين على العميل</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('orderForm');
+    const confirmBox = document.getElementById('formConfirm');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('clientName').value.trim();
+      const contact = document.getElementById('contactInfo').value.trim();
+      const budget = document.getElementById('budget').value;
+      const details = document.getElementById('details').value.trim();
+
+      confirmBox.style.display = 'block';
+      confirmBox.textContent =
+        `تم تجهيز ملخص طلب "${name}" (${budget}) للتواصل عبر: ${contact}` +
+        (details ? ` — التفاصيل: ${details}` : '') +
+        ` (نظام الدفع: نصف قبل البدء ونصف بعد التسليم، وتجديد الدومين على العميل).`;
+    });
+  </script>
+</body>
+</html>
